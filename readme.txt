@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,7 @@ Rules on when you install it: California, New York, Massachusetts, Colorado, Vir
 
 * The customer's billing and shipping states decide which rules apply. Paid edition: One setting applies every US rule to every US customer instead.
 * Where a rule applies, Remindproof sends the renewal or trial reminder in place of WooCommerce Subscriptions' own, so a customer never gets both. Turn that off and WooCommerce Subscriptions sends them as you set it.
+* WooCommerce Subscriptions' expiration notice and, from 9.6, its UK cooling-off notice are never held back.
 * When two states' rules allow no common day, each gets its own email.
 * A failed send is tried once more the next day if the window is still open. Every send, skip and retry is logged in words.
 * The Reminders screen shows, as a dry run, every reminder due in the next 30 to 400 days and what each email will say. It sends nothing.
@@ -70,7 +71,7 @@ English and German (de_DE). The plugin follows the site language set in Settings
 
 = Requirements =
 
-WooCommerce and WooCommerce Subscriptions. Tested with WooCommerce Subscriptions 9.3 and 9.4, on both order storage types. On a newer WooCommerce Subscriptions, consent and records keep working and Remindproof stops sending reminders in its place until that version is tested; the Overview says so.
+WooCommerce and WooCommerce Subscriptions. Tested with WooCommerce Subscriptions 9.3, 9.4 and 9.6, on both order storage types. On a newer WooCommerce Subscriptions, consent, records and Remindproof's own reminders keep working, but WooCommerce Subscriptions' reminders are no longer held back until that version is tested, so a customer may get both; the Overview says so.
 
 == Installation ==
 
@@ -143,6 +144,13 @@ They show "no consent on file", and their reminders follow the rules from now on
 On the German page, yes. In the US the cancel page is in My Account, where WooCommerce Subscriptions already asks the customer to log in.
 
 == Changelog ==
+
+= 0.10.1 =
+
+* Works with WooCommerce Subscriptions 9.6. Where a state rule applies, Remindproof sends the renewal or trial reminder in place of WooCommerce Subscriptions' own again. With 0.10.0 on 9.6, such a customer could get two reminders, one from each.
+* WooCommerce Subscriptions 9.6 can send a second renewal reminder. Where a rule applies it is held back with the first; where none does, it is sent as you set it, and the Reminders dry run lists it.
+* On 9.6, WooCommerce Subscriptions is told which renewals and trials Remindproof has already reminded. If you turn the takeover off or deactivate Remindproof, or a customer moves to a state with no rule, it does not send its first reminder for those again. Its second reminder, if you turned it on, still goes.
+* WooCommerce Subscriptions' UK cooling-off notice and its expiration notice are left to it.
 
 = 0.10.0 =
 

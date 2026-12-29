@@ -140,7 +140,9 @@ final class Remindproof_Reminders {
 		} else {
 			$skip( $outcome, $detail );
 		}
-		if ( 'sent' !== $outcome ) {
+		if ( 'sent' === $outcome ) {
+			Remindproof_Takeover::mark_sent_for_wcs( $subscription );
+		} else {
 			// Queue the next day's try now, or record that the window closed (plan 4.2).
 			Remindproof_Scheduler::plan( $subscription, 'retry' );
 		}

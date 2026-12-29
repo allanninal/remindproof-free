@@ -38,52 +38,52 @@ msgstr "Allan Ninal"
 msgid "https://allanninal.dev"
 msgstr "https://allanninal.dev"
 
-#: includes/admin/class-admin.php:70
-#: includes/admin/class-admin.php:96
+#: includes/admin/class-admin.php:71
+#: includes/admin/class-admin.php:97
 #: includes/admin/class-metabox.php:29
 #: includes/admin/class-metabox.php:48
 #: includes/admin/class-screen-reminders.php:97
 msgid "Remindproof"
 msgstr "Remindproof"
 
-#: includes/admin/class-admin.php:86
+#: includes/admin/class-admin.php:87
 msgid "You do not have permission to view this."
 msgstr "Sie haben keine Berechtigung, dies anzusehen."
 
-#: includes/admin/class-admin.php:49
+#: includes/admin/class-admin.php:50
 msgid "Overview"
 msgstr "Übersicht"
 
-#: includes/admin/class-admin.php:50
+#: includes/admin/class-admin.php:51
 msgid "Reminders"
 msgstr "Erinnerungen"
 
-#: includes/admin/class-admin.php:51
+#: includes/admin/class-admin.php:52
 #: includes/admin/class-screen-overview.php:109
 msgid "Consent records"
 msgstr "Zustimmungsnachweise"
 
 #. translators: 1: enabled rules, 2: all rules, 3: unverified rules that are off.
-#: includes/admin/class-admin.php:52
+#: includes/admin/class-admin.php:53
 #: includes/admin/class-screen-overview.php:141
 #: includes/admin/class-screen-overview.php:143
 #: includes/admin/class-screen-reminders.php:84
 msgid "Rules"
 msgstr "Regeln"
 
-#: includes/admin/class-admin.php:53
+#: includes/admin/class-admin.php:54
 msgid "Texts"
 msgstr "Texte"
 
-#: premium/admin/class-screen-offers.php:21
+#: premium/admin/class-screen-offers.php:22
 msgid "Cancel and offers"
 msgstr "Kündigung und Angebote"
 
-#: includes/admin/class-admin.php:54
+#: includes/admin/class-admin.php:55
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/admin/class-admin.php:162
+#: includes/admin/class-admin.php:163
 msgid "You do not have permission to do that."
 msgstr "Sie haben keine Berechtigung, dies zu tun."
 
@@ -203,146 +203,146 @@ msgstr "Wo Kunden kündigen"
 msgid "The German cancellation button is on, in the footer of every page and on the account page. Its confirmation page: %s"
 msgstr "Der deutsche Kündigungsbutton ist eingeschaltet, in der Fußzeile jeder Seite und auf der Kontoseite. Seine Bestätigungsseite: %s"
 
-#: premium/admin/class-screen-offers.php:46
+#: premium/admin/class-screen-offers.php:47
 msgid "Save offers"
 msgstr "Halteangebote"
 
-#: premium/admin/class-screen-offers.php:49
+#: premium/admin/class-screen-offers.php:50
 msgid "An offer shows only in the US states ticked on it. A new offer shows nowhere."
 msgstr "Ein Angebot erscheint nur in den US-Bundesstaaten, die dafür angehakt sind. Ein neues Angebot erscheint nirgends."
 
-#: premium/admin/class-screen-offers.php:50
+#: premium/admin/class-screen-offers.php:51
 msgid "California, Colorado and New York: the cancel button must stay visible beside an offer. Remindproof always places it first."
 msgstr "Kalifornien, Colorado und New York: Der Kündigungsbutton muss neben einem Angebot sichtbar bleiben. Remindproof stellt ihn immer an den Anfang."
 
-#: premium/admin/class-screen-offers.php:51
+#: premium/admin/class-screen-offers.php:52
 msgid "Minnesota: the customer is asked once whether they want to hear an offer; \"No\" cancels."
 msgstr "Minnesota: Der Kunde wird einmal gefragt, ob er ein Angebot hören möchte; „Nein“ kündigt."
 
-#: premium/admin/class-screen-offers.php:52
+#: premium/admin/class-screen-offers.php:53
 msgid "Germany: never. German law forbids offers on the cancellation pages."
 msgstr "Deutschland: nie. Das deutsche Recht verbietet Angebote auf den Kündigungsseiten."
 
-#: premium/admin/class-screen-offers.php:53
+#: premium/admin/class-screen-offers.php:54
 msgid "A pause offer shows only where WooCommerce Subscriptions lets the customer suspend (Subscriptions settings, customer suspensions)."
 msgstr "Ein Pausieren-Angebot erscheint nur, wo WooCommerce Subscriptions dem Kunden das Aussetzen erlaubt (Einstellungen von Subscriptions, Aussetzungen durch Kunden)."
 
-#: premium/admin/class-screen-offers.php:59
+#: premium/admin/class-screen-offers.php:60
 msgid "Offer"
 msgstr "Angebot"
 
-#: premium/admin/class-screen-offers.php:59
-#: premium/admin/class-screen-offers.php:86
+#: premium/admin/class-screen-offers.php:60
+#: premium/admin/class-screen-offers.php:87
 msgid "Type"
 msgstr "Typ"
 
-#: premium/admin/class-screen-offers.php:59
+#: premium/admin/class-screen-offers.php:60
 msgid "States"
 msgstr "Bundesstaaten"
 
 #: includes/admin/class-screen-rules.php:46
 #: includes/admin/class-screen-settings.php:60
 #: includes/admin/class-screen-settings.php:96
-#: premium/admin/class-screen-offers.php:59
-#: premium/admin/class-screen-offers.php:95
+#: premium/admin/class-screen-offers.php:60
+#: premium/admin/class-screen-offers.php:96
 msgid "On"
 msgstr "Ein"
 
-#: premium/admin/class-screen-offers.php:61
+#: premium/admin/class-screen-offers.php:62
 msgid "Pause"
 msgstr "Pausieren"
 
-#: premium/admin/class-screen-offers.php:61
-#: premium/admin/class-screen-offers.php:88
+#: premium/admin/class-screen-offers.php:62
+#: premium/admin/class-screen-offers.php:89
 msgid "Message"
 msgstr "Nachricht"
 
-#: premium/admin/class-screen-offers.php:62
+#: premium/admin/class-screen-offers.php:63
 msgid "None: shown nowhere"
 msgstr "Keine: nirgends angezeigt"
 
-#: premium/admin/class-screen-offers.php:62
+#: premium/admin/class-screen-offers.php:63
 msgid "Yes"
 msgstr "Ja"
 
-#: premium/admin/class-screen-offers.php:62
+#: premium/admin/class-screen-offers.php:63
 msgid "No"
 msgstr "Nein"
 
-#: premium/admin/class-screen-offers.php:63
+#: premium/admin/class-screen-offers.php:64
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: premium/admin/class-screen-offers.php:67
+#: premium/admin/class-screen-offers.php:68
 msgid "No offers. Without one, the cancel page is one button."
 msgstr "Keine Angebote. Ohne Angebot besteht die Kündigungsseite aus einem Button."
 
-#: premium/admin/class-screen-offers.php:81
+#: premium/admin/class-screen-offers.php:82
 msgid "Edit offer"
 msgstr "Angebot bearbeiten"
 
-#: premium/admin/class-screen-offers.php:81
+#: premium/admin/class-screen-offers.php:82
 msgid "Add an offer"
 msgstr "Angebot hinzufügen"
 
-#: premium/admin/class-screen-offers.php:85
+#: premium/admin/class-screen-offers.php:86
 msgid "Id"
 msgstr "Kennung"
 
-#: premium/admin/class-screen-offers.php:85
+#: premium/admin/class-screen-offers.php:86
 msgid "Lowercase letters, digits and hyphens."
 msgstr "Kleinbuchstaben, Ziffern und Bindestriche."
 
-#: premium/admin/class-screen-offers.php:86
+#: premium/admin/class-screen-offers.php:87
 msgid "A message, with an optional link"
 msgstr "Eine Nachricht, mit optionalem Link"
 
-#: premium/admin/class-screen-offers.php:86
+#: premium/admin/class-screen-offers.php:87
 msgid "A pause, through WooCommerce Subscriptions"
 msgstr "Eine Pause, über WooCommerce Subscriptions"
 
-#: premium/admin/class-screen-offers.php:87
+#: premium/admin/class-screen-offers.php:88
 msgid "Title"
 msgstr "Titel"
 
-#: premium/admin/class-screen-offers.php:89
+#: premium/admin/class-screen-offers.php:90
 msgid "Link"
 msgstr "Link"
 
-#: premium/admin/class-screen-offers.php:89
+#: premium/admin/class-screen-offers.php:90
 msgid "Button text"
 msgstr "Buttontext"
 
-#: premium/admin/class-screen-offers.php:90
+#: premium/admin/class-screen-offers.php:91
 msgid "Show in"
 msgstr "Anzeigen in"
 
-#: premium/admin/class-screen-offers.php:95
+#: premium/admin/class-screen-offers.php:96
 msgid "Show this offer where its states allow"
 msgstr "Dieses Angebot dort anzeigen, wo seine Bundesstaaten es erlauben"
 
-#: premium/admin/class-screen-offers.php:96
+#: premium/admin/class-screen-offers.php:97
 msgid "Save offer"
 msgstr "Angebot speichern"
 
-#: premium/admin/class-screen-offers.php:98
+#: premium/admin/class-screen-offers.php:99
 msgid "Delete offer"
 msgstr "Angebot löschen"
 
-#: premium/admin/class-screen-offers.php:111
+#: premium/admin/class-screen-offers.php:112
 msgid "Offer deleted."
 msgstr "Angebot gelöscht."
 
 #: includes/admin/class-screen-texts.php:82
-#: premium/admin/class-screen-offers.php:127
+#: premium/admin/class-screen-offers.php:128
 msgid "Not saved:"
 msgstr "Nicht gespeichert:"
 
-#: premium/admin/class-screen-offers.php:130
+#: premium/admin/class-screen-offers.php:131
 msgid "Offer saved. It shows nowhere until you tick a state."
 msgstr "Angebot gespeichert. Es erscheint nirgends, bis Sie einen Bundesstaat anhaken."
 
-#: premium/admin/class-screen-offers.php:130
+#: premium/admin/class-screen-offers.php:131
 msgid "Offer saved."
 msgstr "Angebot gespeichert."
 
@@ -1364,7 +1364,7 @@ msgstr "Die obigen Bedingungen haben sich geändert. Bitte lesen Sie sie und hak
 
 #. translators: %s: a billing period such as "month" or "2 months".
 #: includes/wc/class-disclosure.php:47
-#: includes/wc/class-reminders.php:224
+#: includes/wc/class-reminders.php:226
 #, php-format
 msgid "every %s"
 msgstr "je %s"
@@ -1426,15 +1426,15 @@ msgstr "Zustimmung: kein Nachweis für diese Bestellung."
 msgid "Subscription #%1$s: consent %2$s, %3$s, %4$s checkout."
 msgstr "Abonnement #%1$s: Zustimmung %2$s, %3$s, Kasse: %4$s."
 
-#: includes/admin/class-admin.php:118
+#: includes/admin/class-admin.php:119
 msgid "The paid edition adds save offers on the cancel page, one switch that applies every US rule to every US customer, and WP-CLI commands."
 msgstr "Die kostenpflichtige Ausgabe ergänzt Halteangebote auf der Kündigungsseite, einen Schalter, der jede US-Regel auf jeden US-Kunden anwendet, und WP-CLI-Befehle."
 
-#: includes/admin/class-admin.php:122
+#: includes/admin/class-admin.php:123
 msgid "Start the 14-day trial"
 msgstr "14-tägige Testphase starten"
 
-#: includes/admin/class-admin.php:124
+#: includes/admin/class-admin.php:125
 msgid "See plans"
 msgstr "Tarife ansehen"
 

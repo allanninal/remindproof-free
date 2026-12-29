@@ -27,7 +27,7 @@ final class Remindproof_Takeover {
 
 	/** WooCommerce Subscriptions versions the takeover was tested on: from MIN, below BELOW. */
 	public const TESTED_MIN   = '9.3.0';
-	public const TESTED_BELOW = '9.5.0';
+	public const TESTED_BELOW = '9.7.0';
 
 	/** Set while the takeover runs, so the first load without it knows to hand back. */
 	public const ACTIVE_OPTION = 'remindproof_takeover_active';
@@ -38,15 +38,22 @@ final class Remindproof_Takeover {
 		'trial_reminder'   => 'trial_end',
 	);
 
-	/** Notification type => WooCommerce Subscriptions' send hook. */
+	/**
+	 * WooCommerce Subscriptions' send hook => notification type. The second renewal
+	 * reminder has its own hook from 9.6; on earlier versions nothing fires it.
+	 */
 	public const WCS_HOOKS = array(
-		'next_payment' => 'woocommerce_scheduled_subscription_customer_notification_renewal',
-		'trial_end'    => 'woocommerce_scheduled_subscription_customer_notification_trial_expiration',
+		'woocommerce_scheduled_subscription_customer_notification_renewal'            => 'next_payment',
+		'woocommerce_subscriptions_scheduled_customer_notification_renewal_additional' => 'next_payment',
+		'woocommerce_scheduled_subscription_customer_notification_trial_expiration'   => 'trial_end',
 	);
 
 	public const WCS_GROUP = 'wcs_customer_notifications';
 
 	private const WCS_SEND = array( 'WC_Subscriptions_Email_Notifications', 'send_notification' );
+
+	/** WooCommerce Subscriptions' record of the reminders a subscription has had (9.6 and later). */
+	private const WCS_RECORDS = 'Automattic\WooCommerce_Subscriptions\Internal\Notifications\Reminder_Records';
 
 	public static function wcs_version(): string {
 		return class_exists( 'WC_Subscriptions' ) && isset( WC_Subscriptions::$version ) ? (string) WC_Subscriptions::$version : '';
@@ -92,7 +99,7 @@ final class Remindproof_Takeover {
 			);
 		}
 		add_filter( 'woocommerce_subscription_valid_customer_notification_types', array( self::class, 'filter_types' ), 20, 2 );
-		foreach ( self::WCS_HOOKS as $hook ) {
+		foreach ( array_keys( self::WCS_HOOKS ) as $hook ) {
 			add_action( $hook, array( self::class, 'guard' ), 1, 1 );
 		}
 	}
@@ -139,10 +146,42 @@ final class Remindproof_Takeover {
 		}
 		$args = array( 'subscription_id' => $subscription->get_id() );
 		foreach ( self::owned_types( $subscription ) as $type ) {
-			if ( false !== as_next_scheduled_action( self::WCS_HOOKS[ $type ], $args, self::WCS_GROUP ) ) {
-				as_unschedule_all_actions( self::WCS_HOOKS[ $type ], $args, self::WCS_GROUP );
+			$removed = false;
+			foreach ( array_keys( self::WCS_HOOKS, $type, true ) as $hook ) {
+				if ( false !== as_next_scheduled_action( $hook, $args, self::WCS_GROUP ) ) {
+					as_unschedule_all_actions( $hook, $args, self::WCS_GROUP );
+					$removed = true;
+				}
+			}
+			if ( $removed ) {
 				Remindproof_Event_Repo::log_reminder( $subscription->get_id(), 'wcs_unscheduled', (string) array_search( $type, self::TYPES, true ), self::event_day( $subscription, $type ), array(), array(), 'wcs' );
 			}
+		}
+	}
+
+	/**
+	 * Tell WooCommerce Subscriptions which of this subscription's coming renewal or trial end
+	 * Remindproof has already sent a reminder for. From 9.6 it sends a reminder straight away
+	 * when its time has passed, so without this a subscription handed back to it (the switch
+	 * off, deactivation, a rule that no longer applies) is reminded a second time. Only the
+	 * first reminder is marked: a second one the merchant turned on is theirs.
+	 */
+	public static function mark_sent_for_wcs( WC_Subscription $subscription ): void {
+		if ( ! self::version_tested( self::wcs_version() ) || ! is_callable( array( self::WCS_RECORDS, 'record' ) ) || ! is_callable( array( self::WCS_RECORDS, 'has_been_sent' ) ) ) {
+			return;
+		}
+		$sent = null;
+		foreach ( self::TYPES as $kind => $type ) {
+			$at = (int) $subscription->get_time( $type );
+			if ( $at <= time() ) {
+				continue;
+			}
+			$sent ??= array_column( Remindproof_Event_Repo::done( $subscription->get_id(), array( 'sent' ) ), 'key' );
+			if ( ! in_array( Remindproof_Schedule_Diff::done_key( $kind, self::event_day( $subscription, $type ) ), $sent, true )
+				|| call_user_func( array( self::WCS_RECORDS, 'has_been_sent' ), $subscription, $type, 'first', $at, false ) ) {
+				continue;
+			}
+			call_user_func( array( self::WCS_RECORDS, 'record' ), $subscription, $type, 'first', $at );
 		}
 	}
 
@@ -155,7 +194,7 @@ final class Remindproof_Takeover {
 	 */
 	public static function guard( $subscription_id ): void {
 		$hook         = current_action();
-		$type         = (string) array_search( $hook, self::WCS_HOOKS, true );
+		$type         = self::WCS_HOOKS[ $hook ] ?? '';
 		$subscription = wcs_get_subscription( (int) $subscription_id );
 		if ( '' === $type || ! $subscription instanceof WC_Subscription || ! self::enabled() ) {
 			return;

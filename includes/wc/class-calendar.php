@@ -22,6 +22,7 @@ final class Remindproof_Calendar {
 	/** WooCommerce Subscriptions' notification hooks, by the kind they correspond to. */
 	private const WCS_KINDS = array(
 		'woocommerce_scheduled_subscription_customer_notification_renewal'          => 'renewal_reminder',
+		'woocommerce_subscriptions_scheduled_customer_notification_renewal_additional' => 'renewal_reminder',
 		'woocommerce_scheduled_subscription_customer_notification_trial_expiration' => 'trial_reminder',
 		'woocommerce_scheduled_subscription_customer_notification_expiration'      => 'expiration',
 	);

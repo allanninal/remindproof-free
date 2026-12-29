@@ -119,6 +119,8 @@ final class Remindproof_Scheduler {
 		if ( $id > 0 ) {
 			// WooCommerce Subscriptions' actions queued before install, or before a rule applied (S-3).
 			Remindproof_Takeover::unschedule_wcs( $subscription );
+			// Also for reminders sent by an earlier Remindproof, before WooCommerce Subscriptions kept a record.
+			Remindproof_Takeover::mark_sent_for_wcs( $subscription );
 		}
 
 		return array(
