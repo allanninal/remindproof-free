@@ -1,0 +1,43 @@
+{
+    "name": "allanninal/remindproof",
+    "description": "Auto-renewal consent records, renewal reminders and online cancellation for WooCommerce Subscriptions.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Allan Ninal",
+            "homepage": "https://allanninal.dev",
+            "email": "landix.ninal@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "freemius/wordpress-sdk": "^2.13"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "freemius/php-sdk": "^1.1",
+        "phpunit/phpunit": "^11.5",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit",
+        "coverage": "XDEBUG_MODE=coverage php -d zend_extension=xdebug vendor/bin/phpunit --coverage-text --coverage-html build/coverage",
+        "lint": "find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "support": {
+        "email": "landix.ninal@gmail.com",
+        "issues": "https://github.com/allanninal/remindproof/issues"
+    },
+    "scripts-descriptions": {
+        "test": "Unit suite against doubles. No database, no network.",
+        "coverage": "Unit suite with a coverage report in build/coverage.",
+        "lint": "php -l over every file that ships."
+    }
+}

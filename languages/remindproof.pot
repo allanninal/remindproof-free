@@ -1,0 +1,1433 @@
+# Copyright (C) 2026 Allan Ninal
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Remindproof Renewal Notices and Cancellation for WooCommerce Subscriptions 0.10.0\n"
+"Report-Msgid-Bugs-To: landix.ninal@gmail.com\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-28T21:23:27+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: remindproof\n"
+
+#. Plugin Name of the plugin
+#: remindproof.php
+msgid "Remindproof Renewal Notices and Cancellation for WooCommerce Subscriptions"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: remindproof.php
+msgid "https://www.allanninal.dev/remindproof/"
+msgstr ""
+
+#. Description of the plugin
+#: remindproof.php
+msgid "Records each customer's agreement to auto-renewal, sends the renewal reminders state law asks for, and gives customers a cancel path that works online. Records and sends; it does not decide what your lawyer would."
+msgstr ""
+
+#. Author of the plugin
+#: remindproof.php
+msgid "Allan Ninal"
+msgstr ""
+
+#. Author URI of the plugin
+#: remindproof.php
+msgid "https://allanninal.dev"
+msgstr ""
+
+#: includes/admin/class-admin.php:49
+msgid "Overview"
+msgstr ""
+
+#: includes/admin/class-admin.php:50
+msgid "Reminders"
+msgstr ""
+
+#: includes/admin/class-admin.php:51
+#: includes/admin/class-screen-overview.php:109
+msgid "Consent records"
+msgstr ""
+
+#. translators: 1: enabled rules, 2: all rules, 3: unverified rules that are off.
+#: includes/admin/class-admin.php:52
+#: includes/admin/class-screen-overview.php:141
+#: includes/admin/class-screen-overview.php:143
+#: includes/admin/class-screen-reminders.php:84
+msgid "Rules"
+msgstr ""
+
+#: includes/admin/class-admin.php:53
+msgid "Texts"
+msgstr ""
+
+#: includes/admin/class-admin.php:54
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-admin.php:70
+#: includes/admin/class-admin.php:96
+#: includes/admin/class-metabox.php:29
+#: includes/admin/class-metabox.php:48
+#: includes/admin/class-screen-reminders.php:97
+msgid "Remindproof"
+msgstr ""
+
+#: includes/admin/class-admin.php:86
+msgid "You do not have permission to view this."
+msgstr ""
+
+#: includes/admin/class-admin.php:118
+msgid "The paid edition adds save offers on the cancel page, one switch that applies every US rule to every US customer, and WP-CLI commands."
+msgstr ""
+
+#: includes/admin/class-admin.php:122
+msgid "Start the 14-day trial"
+msgstr ""
+
+#: includes/admin/class-admin.php:124
+msgid "See plans"
+msgstr ""
+
+#: includes/admin/class-admin.php:162
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/admin/class-metabox.php:65
+msgid "Consent: no record for this order."
+msgstr ""
+
+#. translators: 1: subscription number, 2: agreed or missing, 3: date, 4: checkout.
+#: includes/admin/class-metabox.php:71
+#, php-format
+msgid "Subscription #%1$s: consent %2$s, %3$s, %4$s checkout."
+msgstr ""
+
+#. translators: 1: subscription number, 2: agreed or missing, 3: date, 4: checkout.
+#. translators: 1: agreed or missing, 2: date, 3: checkout.
+#: includes/admin/class-metabox.php:71
+#: includes/admin/class-metabox.php:90
+msgid "agreed"
+msgstr ""
+
+#. translators: 1: subscription number, 2: agreed or missing, 3: date, 4: checkout.
+#. translators: 1: agreed or missing, 2: date, 3: checkout.
+#: includes/admin/class-metabox.php:71
+#: includes/admin/class-metabox.php:90
+msgid "missing"
+msgstr ""
+
+#: includes/admin/class-metabox.php:72
+#: includes/admin/class-metabox.php:91
+msgid "The record has changed since it was written."
+msgstr ""
+
+#: includes/admin/class-metabox.php:73
+#: includes/admin/class-metabox.php:92
+msgid "Records"
+msgstr ""
+
+#: includes/admin/class-metabox.php:86
+msgid "Consent: no record (made in the admin, imported, or from before Remindproof)."
+msgstr ""
+
+#. translators: 1: agreed or missing, 2: date, 3: checkout.
+#: includes/admin/class-metabox.php:90
+#, php-format
+msgid "Consent: %1$s, %2$s, %3$s checkout."
+msgstr ""
+
+#. translators: 1: places, 2: rule ids.
+#: includes/admin/class-metabox.php:100
+#, php-format
+msgid "Where: %1$s. Reminder rules: %2$s."
+msgstr ""
+
+#. translators: 1: places, 2: rule ids.
+#: includes/admin/class-metabox.php:100
+msgid "no state on file"
+msgstr ""
+
+#. translators: 1: places, 2: rule ids.
+#: includes/admin/class-metabox.php:100
+msgid "none"
+msgstr ""
+
+#. translators: %s: notification types.
+#: includes/admin/class-metabox.php:105
+#, php-format
+msgid "Remindproof sends its %s reminder; WooCommerce Subscriptions does not."
+msgstr ""
+
+#. translators: %s: notification types.
+#: includes/admin/class-metabox.php:105
+msgid "renewal"
+msgstr ""
+
+#. translators: %s: notification types.
+#: includes/admin/class-metabox.php:105
+msgid "trial"
+msgstr ""
+
+#: includes/admin/class-metabox.php:106
+msgid "WooCommerce Subscriptions' own reminders work as you set them."
+msgstr ""
+
+#: includes/admin/class-metabox.php:112
+#: includes/admin/class-screen-overview.php:112
+#: includes/admin/class-screen-reminders.php:151
+msgid "Queued"
+msgstr ""
+
+#. translators: 1: reminder, 2: send day, 3: event day.
+#: includes/admin/class-metabox.php:115
+#, php-format
+msgid "%1$s on %2$s, for %3$s"
+msgstr ""
+
+#: includes/admin/class-metabox.php:122
+msgid "Latest"
+msgstr ""
+
+#: includes/admin/class-metabox.php:135
+msgid "Cancelled by the customer online."
+msgstr ""
+
+#: includes/admin/class-metabox.php:136
+msgid "Save offers shown on the cancel page."
+msgstr ""
+
+#: includes/admin/class-metabox.php:137
+msgid "Paused from a save offer."
+msgstr ""
+
+#: includes/admin/class-metabox.php:138
+msgid "Consent record anonymised on request."
+msgstr ""
+
+#: includes/admin/class-metabox.php:139
+msgid "Consent record deleted after its retention."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:85
+msgid "Extraordinary terminations to review"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:85
+msgid "Customers gave a reason for ending at once. Remindproof ended these at the earliest ordinary date; whether the reason allows an earlier end is your decision."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:92
+msgid "Consent at checkout"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:93
+msgid "Live subscriptions"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:94
+#: includes/admin/class-screen-records.php:45
+#: includes/admin/class-screen-records.php:79
+msgid "Agreed"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:95
+#: includes/admin/class-screen-records.php:46
+#: includes/admin/class-screen-records.php:79
+msgid "Missing"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:96
+msgid "No record"
+msgstr ""
+
+#. translators: %s: counts by checkout, like "block: 2".
+#: includes/admin/class-screen-overview.php:104
+#, php-format
+msgid "Missing means the customer reached checkout without ticking the box, usually through an express wallet button. By checkout: %s."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:107
+msgid "No record means the subscription was made in the admin, imported, or bought before Remindproof was installed."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:111
+msgid "Reminders, last 30 days"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:113
+msgid "Sent"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:114
+msgid "Not sent"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:115
+msgid "Failed"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:116
+msgid "Sent means handed to your site's mail function. It is not proof the email was delivered."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:117
+msgid "What will be sent, and the log"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:119
+#: includes/admin/class-screen-reminders.php:97
+msgid "WooCommerce Subscriptions"
+msgstr ""
+
+#. translators: %s: version.
+#: includes/admin/class-screen-overview.php:121
+#, php-format
+msgid "Version %s."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:124
+msgid "Where a state rule covers a renewal or trial reminder, Remindproof sends it in place of WooCommerce Subscriptions' own, so a customer never gets both."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:126
+msgid "This version has not been tested with Remindproof, so it does not take over WooCommerce Subscriptions' reminders. Remindproof still sends its own."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:127
+msgid "You chose to leave renewal and trial reminders to WooCommerce Subscriptions. Remindproof sends only the yearly notice."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:129
+msgid "WooCommerce Subscriptions' own customer reminders are on."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:129
+msgid "WooCommerce Subscriptions' own customer reminders are off."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:131
+msgid "Cancellations, last 30 days"
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:132
+msgid "Cancelled online"
+msgstr ""
+
+#. translators: 1: enabled rules, 2: all rules, 3: unverified rules that are off.
+#: includes/admin/class-screen-overview.php:143
+#, php-format
+msgid "%1$d of %2$d rules are on. %3$d unverified rules are off until you turn them on."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:155
+msgid "This is not your live site (a staging copy, or not a production environment). Remindproof schedules and sends no reminders here, so a copy of your store never emails your customers."
+msgstr ""
+
+#. translators: 1: version, 2: lowest tested, 3: first untested.
+#: includes/admin/class-screen-overview.php:159
+#, php-format
+msgid "WooCommerce Subscriptions %1$s has not been tested with Remindproof (tested from %2$s, below %3$s). Remindproof does not take over its reminders on this version; if they are on, a customer may get both."
+msgstr ""
+
+#. translators: %s: jurisdictions, like "US-CT, US-MD".
+#: includes/admin/class-screen-overview.php:163
+#, php-format
+msgid "Rules for %s also expect cancellation by phone or mail when you enrol customers that way or publish a number. This plugin cannot provide that. You must."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:165
+msgid "Add how to reach you by phone or mail under Settings, so the reminders for those states include it."
+msgstr ""
+
+#. translators: %s: callback names.
+#: includes/admin/class-screen-overview.php:171
+#, php-format
+msgid "Another plugin changes the buttons on your customers' subscription pages (%s). Check that the Cancel button is still there: several states require that customers can cancel online."
+msgstr ""
+
+#: includes/admin/class-screen-overview.php:196
+msgid "an unnamed function"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:43
+msgid "Any status"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:50
+msgid "Any checkout"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:51
+msgid "Subscription #"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:52
+msgid "Filter"
+msgstr ""
+
+#. translators: %d: number of records.
+#: includes/admin/class-screen-records.php:55
+#, php-format
+msgid "%d record."
+msgid_plural "%d records."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-screen-records.php:57
+msgid "Export CSV"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:58
+msgid "Export JSON"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:65
+msgid "No consent records yet. One is written for each subscription bought at checkout."
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+msgid "Recorded"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+#: includes/admin/class-screen-reminders.php:84
+#: includes/admin/class-screen-reminders.php:112
+#: includes/class-privacy.php:73
+msgid "Subscription"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+#: includes/class-privacy.php:75
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+msgid "Checkout"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+#: includes/admin/class-screen-rules.php:46
+msgid "Where"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+msgid "Amount"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+msgid "Text version"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+msgid "Record"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:69
+msgid "Kept until"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:84
+msgid "Matches its hash"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:84
+msgid "Changed since it was written"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:85
+msgid "While it runs"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:86
+msgid "View"
+msgstr ""
+
+#: includes/admin/class-screen-records.php:155
+msgid "That record does not exist."
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:24
+msgid "Renewal reminder"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:25
+msgid "Trial reminder"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:26
+msgid "Yearly notice"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:27
+msgid "Ending notice"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:43
+msgid "What will be sent"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:44
+msgid "A dry run: nothing on this page sends, schedules or saves anything."
+msgstr ""
+
+#. translators: %d: days.
+#: includes/admin/class-screen-reminders.php:47
+#, php-format
+msgid "%d days"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:66
+msgid "Hide the emails"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:66
+msgid "Show each email"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:68
+msgid "This is not your live site: these are the reminders your live site would send. Nothing is sent from here."
+msgstr ""
+
+#. translators: %d: subscriptions read.
+#: includes/admin/class-screen-reminders.php:72
+#, php-format
+msgid "Only the first %d active subscriptions were read."
+msgstr ""
+
+#. translators: %d: reminders.
+#: includes/admin/class-screen-reminders.php:76
+#, php-format
+msgid "%d planned reminder is not in the queue; the daily check puts it back."
+msgid_plural "%d planned reminders are not in the queue; the daily check puts them back."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-screen-reminders.php:81
+msgid "No reminder is due in this period."
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:84
+msgid "Day"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:84
+#: includes/admin/class-screen-reminders.php:112
+msgid "Reminder"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:84
+msgid "Sent by"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:84
+msgid "State"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:105
+msgid "Reminder log"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:108
+msgid "Nothing logged yet."
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:112
+#: includes/admin/class-screen-rules.php:46
+msgid "When"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:112
+msgid "For"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:112
+msgid "What happened"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:146
+msgid "Window closed before it could be planned"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:149
+msgid "Not sent: retries ran out"
+msgstr ""
+
+#: includes/admin/class-screen-reminders.php:151
+msgid "Not queued"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:21
+msgid "Read in the statute"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:22
+msgid "Read in a secondary copy"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:23
+msgid "Read about only"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:24
+msgid "Not verified"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:46
+#: includes/admin/class-screen-settings.php:60
+#: includes/admin/class-screen-settings.php:96
+#: premium/admin/class-screen-offers.php:59
+#: premium/admin/class-screen-offers.php:95
+msgid "On"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:46
+msgid "What"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:46
+msgid "Source"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:46
+msgid "Checked"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:46
+msgid "Note"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:60
+msgid "Also expects phone or mail handling, which this plugin cannot provide."
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:63
+msgid "Not verified: the source text could not be read, so the dates and conditions may be wrong."
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:63
+msgid "I have read why this rule is unverified and want it on."
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:68
+msgid "Save rules"
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:68
+msgid "Saving replans every subscription's reminders and tells WooCommerce Subscriptions which ones it sends."
+msgstr ""
+
+#: includes/admin/class-screen-rules.php:90
+msgid "Rules saved."
+msgstr ""
+
+#. translators: 1: earliest days before, 2: latest days before, 3: the day used.
+#: includes/admin/class-screen-rules.php:101
+#, php-format
+msgid "%2$d to %1$d days before; sent %3$d days before"
+msgstr ""
+
+#. translators: %d: days.
+#: includes/admin/class-screen-rules.php:105
+#, php-format
+msgid "Yearly; sent %d days before the anniversary"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:21
+msgid "Where customers cancel"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:22
+msgid "The Cancel button on a customer's subscription page, the \"your agreement\" panel and every reminder email lead to a page with one button that cancels."
+msgstr ""
+
+#. translators: %s: the page's address.
+#: includes/admin/class-screen-settings.php:25
+#, php-format
+msgid "The German cancellation button is on, in the footer of every page and on the account page. Its confirmation page: %s"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:33
+#: includes/wc/class-my-account.php:64
+msgid "How to cancel"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:33
+msgid "Shown in the checkout text where it says {cancel_how}."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:34
+msgid "How to reach you"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:34
+msgid "An email address or phone number every reminder carries. Empty: the \"From\" address under WooCommerce, Settings, Emails."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:35
+msgid "Cancelling by phone or mail"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:35
+msgid "Added to reminders under rules that expect phone or mail handling. This plugin cannot take those cancellations; say how you do."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:36
+msgid "Refund policy"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:36
+msgid "For texts that use {refund_policy} (Maine, for online services and health clubs)."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:40
+msgid "IP address at consent"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:43
+msgid "By country: full outside Europe, shortened in the EEA, UK and Switzerland"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:44
+msgid "Full address"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:45
+msgid "Shortened address"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:46
+msgid "Not stored"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:49
+msgid "Keep consent records"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:49
+msgid "years from consent, and at least one year after the subscription ends. Never less than three."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:51
+msgid "Refuse subscription orders without the box ticked"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:51
+msgid "Off: an express wallet order, which never shows the box, is placed and recorded as missing. On: those orders are refused, so wallet buttons stop working for subscriptions."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:52
+msgid "Send renewal and trial reminders in place of WooCommerce Subscriptions"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:52
+msgid "On: where a state rule applies, Remindproof sends the reminder and WooCommerce Subscriptions does not, so a customer never gets both. Off: WooCommerce Subscriptions sends them as you set it, and Remindproof sends only the yearly notice."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:56
+msgid "German cancellation button"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:59
+msgid "On if your store is based in Germany"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:61
+msgid "Off"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:64
+msgid "Save settings"
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:75
+msgid "Settings saved."
+msgstr ""
+
+#: includes/admin/class-screen-settings.php:75
+msgid "Settings saved, except:"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:26
+msgid "Checkout: automatic renewal terms"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:27
+msgid "Email: renewal reminder"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:28
+msgid "Email: trial reminder"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:29
+msgid "Email: yearly notice"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:45
+msgid "Have your lawyer read this before you turn it on."
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:48
+msgid "In use: the text Remindproof ships (not saved yet)."
+msgstr ""
+
+#. translators: %d: version number.
+#: includes/admin/class-screen-texts.php:50
+#, php-format
+msgid "In use: version %d."
+msgstr ""
+
+#. translators: 1: required fields, 2: all fields.
+#: includes/admin/class-screen-texts.php:54
+#, php-format
+msgid "Must use: %1$s. May use: %2$s."
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:55
+msgid "Save as a new version"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:56
+msgid "Use the text Remindproof ships"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:59
+msgid "Earlier versions"
+msgstr ""
+
+#. translators: 1: version, 2: date.
+#: includes/admin/class-screen-texts.php:62
+#, php-format
+msgid "Version %1$d, %2$s"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:77
+msgid "Unknown text."
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:82
+#: premium/admin/class-screen-offers.php:127
+msgid "Not saved:"
+msgstr ""
+
+#: includes/admin/class-screen-texts.php:89
+msgid "The text is unchanged; no new version was made."
+msgstr ""
+
+#. translators: %d: version number.
+#: includes/admin/class-screen-texts.php:94
+#, php-format
+msgid "Saved as version %d. It is in use from now on."
+msgstr ""
+
+#. translators: %s: phrases.
+#: includes/admin/class-screen-texts.php:98
+#, php-format
+msgid "Your text says %s. Remindproof does not make a store compliant; ask your lawyer whether the wording is right."
+msgstr ""
+
+#: includes/class-cancel.php:45
+msgid "Cancel your subscription"
+msgstr ""
+
+#: includes/class-cancel.php:99
+msgid "We could not find that subscription in your account."
+msgstr ""
+
+#. translators: %s: the date the subscription ends.
+#: includes/class-cancel.php:107
+#, php-format
+msgid "This subscription is already cancelled. It ends on %s."
+msgstr ""
+
+#: includes/class-cancel.php:108
+msgid "This subscription cannot be cancelled online at the moment. Please contact us."
+msgstr ""
+
+#. translators: 1: subscription number, 2: product names.
+#: includes/class-cancel.php:121
+#: includes/emails/class-email-cancelled.php:78
+#, php-format
+msgid "Subscription #%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: the date the paid period ends.
+#: includes/class-cancel.php:125
+#, php-format
+msgid "If you cancel, you will not be charged again. You keep access until %s, the end of the period you have paid for."
+msgstr ""
+
+#: includes/class-cancel.php:126
+msgid "If you cancel, you will not be charged again."
+msgstr ""
+
+#: includes/class-cancel.php:138
+msgid "Cancel my subscription"
+msgstr ""
+
+#: includes/class-cancel.php:172
+#: premium/class-cancel-offers.php:89
+msgid "That request could not be completed. Please try again."
+msgstr ""
+
+#. translators: %s: the date the subscription ends.
+#: includes/class-cancel.php:183
+#, php-format
+msgid "Your subscription is cancelled. It ends on %s. We have emailed you a confirmation."
+msgstr ""
+
+#: includes/class-github-updater.php:174
+msgid "Release notes on GitHub"
+msgstr ""
+
+#: includes/class-kuendigung.php:118
+msgid "Type of termination"
+msgstr ""
+
+#: includes/class-kuendigung.php:119
+msgid "Ordinary termination"
+msgstr ""
+
+#: includes/class-kuendigung.php:120
+msgid "Extraordinary termination, for the reason below"
+msgstr ""
+
+#: includes/class-kuendigung.php:122
+msgid "Reason (only for an extraordinary termination)"
+msgstr ""
+
+#: includes/class-kuendigung.php:123
+msgid "Your name"
+msgstr ""
+
+#: includes/class-kuendigung.php:124
+msgid "Contract (subscription) number"
+msgstr ""
+
+#: includes/class-kuendigung.php:125
+msgid "Termination date (optional; leave empty for the earliest possible date)"
+msgstr ""
+
+#: includes/class-kuendigung.php:126
+msgid "Email address for the confirmation (the one on the contract)"
+msgstr ""
+
+#: includes/class-kuendigung.php:148
+msgid "The form had expired. Please reload the page and send it again."
+msgstr ""
+
+#: includes/class-kuendigung.php:152
+msgid "Please fill in your name, the contract number and a valid email address."
+msgstr ""
+
+#: includes/class-kuendigung.php:156
+msgid "Too many attempts. Please try again in an hour."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/class-kuendigung.php:246
+#, php-format
+msgid "We received your termination on %s."
+msgstr ""
+
+#. translators: %s: contract number.
+#: includes/class-kuendigung.php:248
+#, php-format
+msgid "Contract number: %s"
+msgstr ""
+
+#. translators: %s: name.
+#: includes/class-kuendigung.php:250
+#: includes/emails/class-email-cancelled.php:96
+#, php-format
+msgid "Name: %s"
+msgstr ""
+
+#: includes/class-kuendigung.php:251
+#: includes/emails/class-email-cancelled.php:97
+msgid "Type: extraordinary termination"
+msgstr ""
+
+#: includes/class-kuendigung.php:251
+#: includes/emails/class-email-cancelled.php:97
+msgid "Type: ordinary termination"
+msgstr ""
+
+#. translators: %s: the reason given.
+#: includes/class-kuendigung.php:255
+#: includes/emails/class-email-cancelled.php:100
+#, php-format
+msgid "Reason: %s"
+msgstr ""
+
+#: includes/class-kuendigung.php:258
+msgid "Termination date: the earliest possible date"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-kuendigung.php:260
+#, php-format
+msgid "Termination date: %s"
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/class-kuendigung.php:262
+#, php-format
+msgid "If the contract number and email address match a contract, the confirmation with the date your contract ends has been sent to %s."
+msgstr ""
+
+#: includes/class-kuendigung.php:263
+msgid "Please save or print this page for your records."
+msgstr ""
+
+#: includes/class-privacy.php:37
+#: includes/class-privacy.php:46
+#: includes/class-privacy.php:87
+msgid "Subscription consent records"
+msgstr ""
+
+#: includes/class-privacy.php:74
+msgid "Agreed at (UTC)"
+msgstr ""
+
+#: includes/class-privacy.php:76
+msgid "Words shown"
+msgstr ""
+
+#: includes/class-privacy.php:77
+msgid "IP address"
+msgstr ""
+
+#: includes/class-privacy.php:78
+msgid "Browser"
+msgstr ""
+
+#. translators: %d: subscription number.
+#: includes/class-privacy.php:113
+#, php-format
+msgid "Consent record for subscription #%d kept: the subscription is still running, and the law asks for proof of consent to be kept."
+msgstr ""
+
+#. translators: 1: subscription number, 2: a date.
+#: includes/class-privacy.php:115
+#, php-format
+msgid "Consent record for subscription #%1$d kept until %2$s: proof of consent is kept for at least three years, and one year after the subscription ends."
+msgstr ""
+
+#: includes/class-settings.php:51
+#: includes/class-settings.php:91
+msgid "You can cancel at any time in My Account."
+msgstr ""
+
+#. translators: 1: field, 2: characters.
+#: includes/class-settings.php:84
+#, php-format
+msgid "%1$s is longer than %2$d characters; it was not changed."
+msgstr ""
+
+#: includes/class-settings.php:92
+msgid "How to cancel cannot be empty: the checkout text needs it. The default was kept."
+msgstr ""
+
+#. translators: %s: setting name.
+#: includes/class-settings.php:108
+#, php-format
+msgid "Unknown value for %s; it was not changed."
+msgstr ""
+
+#. translators: %d: minimum years.
+#: includes/class-settings.php:115
+#, php-format
+msgid "Records are kept at least %d years from consent (California 17602(a)(6)); the retention was not changed."
+msgstr ""
+
+#. translators: %s: rule id.
+#: includes/class-settings.php:142
+#, php-format
+msgid "%s is not verified and stays off: tick the box that says you have read why."
+msgstr ""
+
+#: includes/class-texts.php:66
+msgid "This subscription renews automatically at {price} {period} until you cancel. Your first renewal is on {first_renewal}. {cancel_how}"
+msgstr ""
+
+#: includes/class-texts.php:67
+msgid ""
+"Your subscription to {product} renews on {renewal_date} at {price} {period}.\n"
+"\n"
+"If you do not want it to renew, cancel before then: {cancel_link}\n"
+"\n"
+"Questions: {business_name}, {business_contact}"
+msgstr ""
+
+#: includes/class-texts.php:68
+msgid ""
+"Your trial of {product} ends on {trial_end}. After that you will be charged {price} {period} until you cancel.\n"
+"\n"
+"To cancel before you are charged: {cancel_link}\n"
+"\n"
+"Questions: {business_name}, {business_contact}"
+msgstr ""
+
+#: includes/class-texts.php:69
+msgid ""
+"A yearly note about your subscription to {product}: it costs {price} {period} and renews automatically until you cancel.\n"
+"\n"
+"To cancel: {cancel_link}\n"
+"\n"
+"Questions: {business_name}, {business_contact}"
+msgstr ""
+
+#: includes/emails/class-email-cancelled.php:26
+msgid "Remindproof: cancellation confirmation"
+msgstr ""
+
+#: includes/emails/class-email-cancelled.php:27
+msgid "Sent to the customer when they cancel a subscription online, with the time the cancellation was received and the date the subscription ends."
+msgstr ""
+
+#: includes/emails/class-email-cancelled.php:37
+msgid "Your {site_title} subscription #{subscription_number} is cancelled"
+msgstr ""
+
+#: includes/emails/class-email-cancelled.php:41
+msgid "Your cancellation is confirmed"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/emails/class-email-cancelled.php:80
+#, php-format
+msgid "We received your cancellation on %s."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/emails/class-email-cancelled.php:83
+#, php-format
+msgid "Your subscription ended on %s. You will not be charged again."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/emails/class-email-cancelled.php:87
+#, php-format
+msgid "Your subscription ends on %s, the date you asked for."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/emails/class-email-cancelled.php:89
+#, php-format
+msgid "Your subscription ends on %s. You keep access until then and will not be charged again."
+msgstr ""
+
+#: includes/emails/class-email-cancelled.php:103
+msgid "Termination date asked for: the earliest possible date"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/emails/class-email-cancelled.php:105
+#, php-format
+msgid "Termination date asked for: %s"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:110
+msgid "Remindproof: renewal reminder"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:111
+msgid "Sent before a subscription renews, when a state rule asks for a notice. The body is the renewal text in Remindproof."
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:116
+msgid "Your {site_title} subscription renews on {renewal_date}"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:120
+msgid "Your subscription renews soon"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:127
+msgid "Remindproof: trial reminder"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:128
+msgid "Sent before a free trial ends, when a state rule asks for a notice. The body is the trial text in Remindproof."
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:133
+msgid "Your {site_title} trial ends on {trial_end}"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:137
+msgid "Your trial ends soon"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:144
+msgid "Remindproof: yearly reminder"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:145
+msgid "Sent once a year, when a state rule asks for a yearly notice. The body is the yearly text in Remindproof."
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:150
+msgid "A yearly note about your {site_title} subscription"
+msgstr ""
+
+#: includes/emails/class-email-reminder.php:154
+msgid "About your subscription"
+msgstr ""
+
+#: includes/wc/class-checkout-block.php:154
+#: includes/wc/class-checkout-classic.php:85
+msgid "The subscription terms have changed. Please read them again and tick the box."
+msgstr ""
+
+#: includes/wc/class-checkout-block.php:157
+#: includes/wc/class-checkout-classic.php:81
+#: assets/js/checkout-block.js:38
+msgid "Please tick the box to agree to the automatic renewal."
+msgstr ""
+
+#: includes/wc/class-checkout-classic.php:40
+msgid "Agreement to automatic renewal"
+msgstr ""
+
+#: includes/wc/class-checkout-classic.php:57
+msgid "required"
+msgstr ""
+
+#: includes/wc/class-checkout-classic.php:115
+#: assets/js/checkout-block.js:63
+msgid "The terms above changed. Please read them and tick the box again."
+msgstr ""
+
+#. translators: %s: a billing period such as "month" or "2 months".
+#: includes/wc/class-disclosure.php:47
+#: includes/wc/class-reminders.php:224
+#, php-format
+msgid "every %s"
+msgstr ""
+
+#: includes/wc/class-my-account.php:47
+msgid "Your agreement"
+msgstr ""
+
+#. translators: %s: the date the customer agreed.
+#: includes/wc/class-my-account.php:49
+#, php-format
+msgid "You agreed to automatic renewal at checkout on %s. These are the words you were shown:"
+msgstr ""
+
+#. translators: %s: an amount and period, such as "$12.00 every month".
+#: includes/wc/class-my-account.php:52
+#, php-format
+msgid "Agreed terms: %s."
+msgstr ""
+
+#. translators: %s: an amount and period, such as "$14.00 every month".
+#: includes/wc/class-my-account.php:55
+#, php-format
+msgid "The terms have changed since. Now: %s."
+msgstr ""
+
+#: includes/wc/class-my-account.php:58
+msgid "Automatic renewal"
+msgstr ""
+
+#. translators: %s: an amount and period, such as "$12.00 every month".
+#: includes/wc/class-my-account.php:60
+#, php-format
+msgid "This subscription renews automatically at %s until you cancel."
+msgstr ""
+
+#: includes/wc/class-my-account.php:69
+msgid "Cancel this subscription"
+msgstr ""
+
+#. translators: 1: a price, 2: a billing period such as "month" or "2 months".
+#: includes/wc/class-my-account.php:83
+#, php-format
+msgid "%1$s every %2$s"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:21
+msgid "Cancel and offers"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:46
+msgid "Save offers"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:49
+msgid "An offer shows only in the US states ticked on it. A new offer shows nowhere."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:50
+msgid "California, Colorado and New York: the cancel button must stay visible beside an offer. Remindproof always places it first."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:51
+msgid "Minnesota: the customer is asked once whether they want to hear an offer; \"No\" cancels."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:52
+msgid "Germany: never. German law forbids offers on the cancellation pages."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:53
+msgid "A pause offer shows only where WooCommerce Subscriptions lets the customer suspend (Subscriptions settings, customer suspensions)."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:59
+msgid "Offer"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:59
+#: premium/admin/class-screen-offers.php:86
+msgid "Type"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:59
+msgid "States"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:61
+msgid "Pause"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:61
+#: premium/admin/class-screen-offers.php:88
+msgid "Message"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:62
+msgid "None: shown nowhere"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:62
+msgid "Yes"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:62
+msgid "No"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:63
+msgid "Edit"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:67
+msgid "No offers. Without one, the cancel page is one button."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:81
+msgid "Edit offer"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:81
+msgid "Add an offer"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:85
+msgid "Id"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:85
+msgid "Lowercase letters, digits and hyphens."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:86
+msgid "A message, with an optional link"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:86
+msgid "A pause, through WooCommerce Subscriptions"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:87
+msgid "Title"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:89
+msgid "Link"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:89
+msgid "Button text"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:90
+msgid "Show in"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:95
+msgid "Show this offer where its states allow"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:96
+msgid "Save offer"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:98
+msgid "Delete offer"
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:111
+msgid "Offer deleted."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:130
+msgid "Offer saved. It shows nowhere until you tick a state."
+msgstr ""
+
+#: premium/admin/class-screen-offers.php:130
+msgid "Offer saved."
+msgstr ""
+
+#: premium/class-cancel-offers.php:35
+msgid "No, cancel now"
+msgstr ""
+
+#: premium/class-cancel-offers.php:37
+msgid "Would you like to hear an offer before you cancel?"
+msgstr ""
+
+#: premium/class-cancel-offers.php:38
+msgid "Yes, show me"
+msgstr ""
+
+#: premium/class-cancel-offers.php:52
+msgid "Other options"
+msgstr ""
+
+#: premium/class-cancel-offers.php:61
+msgid "Pause instead"
+msgstr ""
+
+#: premium/class-cancel-offers.php:63
+msgid "Find out more"
+msgstr ""
+
+#: premium/class-cancel-offers.php:100
+msgid "Offers shown"
+msgstr ""
+
+#: premium/class-cancel-offers.php:101
+msgid "Paused instead"
+msgstr ""
+
+#: premium/class-rules-strictest.php:30
+msgid "Treat every US customer as covered by the strictest rule that is on"
+msgstr ""
+
+#: premium/class-rules-strictest.php:30
+msgid "Off: each customer gets the rules of their billing and shipping states. On: every US customer gets every US rule, so more reminders go out."
+msgstr ""
+
+#: templates/emails/plain/reminder.php:15
+#: templates/emails/reminder.php:21
+msgid "The amount is your subscription's current total. A change in tax or shipping can change the amount charged."
+msgstr ""

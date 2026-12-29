@@ -1,0 +1,20 @@
+{
+  "_about": "Remindproof rule table, Germany. The cancellation button of section 312k BGB (plan 3.6, 3.6a). Not legal advice.",
+  "rows": [
+    { "id": "de-cancel", "jurisdiction": "DE", "kind": "cancel_online",
+      "applies_when": { "b2c_only": true },
+      "cite": "BGB 312k Abs. 1 to 6 (gesetze-im-internet.de/bgb/__312k.html)", "source_grade": "V1", "verified_on": "2026-11-20",
+      "enabled_by_default": true, "needs_offline": false,
+      "note_for_merchant": "A button labelled \"Verträge hier kündigen\", reachable without logging in, leading to a page with only the form and a \"jetzt kündigen\" button; an immediate confirmation by email with the date and time and the end date. Paid subscriptions only." },
+    { "id": "de-offers", "jurisdiction": "DE", "kind": "offer_rule", "offer_mode": "never",
+      "applies_when": { "b2c_only": true },
+      "cite": "BGB 312k; BGH I ZR 200/25 of 16 July 2026 (press release 128/2026)", "source_grade": "V1", "verified_on": "2026-11-20",
+      "enabled_by_default": true, "needs_offline": false,
+      "note_for_merchant": "No offers, pauses or questions on the cancellation pages. The Federal Court of Justice held that alternatives such as pausing breach section 312k." },
+    { "id": "de-direct-access", "jurisdiction": "DE", "kind": "cancel_online",
+      "applies_when": { "b2c_only": true },
+      "cite": "BGH I ZR 161/24 of 22 May 2025 (secondary sources only)", "source_grade": "U", "verified_on": "2026-11-20",
+      "enabled_by_default": false, "needs_offline": false,
+      "note_for_merchant": "Not verified from the court's own text: the button must be reachable directly, with no login and no form in front of it. Remindproof already puts it in the footer and the account page." }
+  ]
+}

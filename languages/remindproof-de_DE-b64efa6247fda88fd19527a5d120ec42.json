@@ -1,0 +1,21 @@
+{
+    "translation-revision-date": "2026-11-21T00:09:39+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/checkout-block.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Please tick the box to agree to the automatic renewal.": [
+                "Bitte haken Sie das K\u00e4stchen an, um der automatischen Verl\u00e4ngerung zuzustimmen."
+            ],
+            "The terms above changed. Please read them and tick the box again.": [
+                "Die obigen Bedingungen haben sich ge\u00e4ndert. Bitte lesen Sie sie und haken Sie das K\u00e4stchen erneut an."
+            ]
+        }
+    }
+}

@@ -1,0 +1,48 @@
+/*
+ * Remindproof admin styles. Enqueued only on Remindproof's own screen.
+ * WordPress's own colours, so the screen reads as part of WooCommerce.
+ */
+
+.rp-wrap { --rp-bad:#a6383c; --rp-warn:#8a6216; --rp-ok:#1b7a5a; --rp-info:#1d4f7c; --rp-rule:#dcdcde; }
+.rp-wrap .rp-num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rp-wrap .rp-muted { color:#646970; font-size:13px; }
+.rp-bad { color:var(--rp-bad); } .rp-warn { color:var(--rp-warn); } .rp-ok { color:var(--rp-ok); }
+
+.rp-banner { background:#fff; border-left:4px solid #72aee6; padding:10px 14px; margin:12px 0; box-shadow:0 1px 1px rgba(0,0,0,.04); }
+
+.rp-card { background:#fff; border:1px solid var(--rp-rule); border-radius:4px; padding:16px 20px; margin:16px 0; }
+.rp-card h2 { margin-top:0; }
+.rp-card--warn { border-left:4px solid #dba617; }
+.rp-empty { text-align:center; padding:32px 20px; }
+
+.rp-stats { display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end; margin:4px 0 12px; }
+.rp-stat { display:flex; flex-direction:column; gap:2px; min-width:120px; }
+.rp-stat-label { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:#646970; }
+.rp-stat-value { font-size:26px; line-height:1.1; font-variant-numeric:tabular-nums; }
+
+.rp-count { display:inline-block; min-width:18px; padding:0 6px; border-radius:9px; background:#d63638; color:#fff; font-size:11px; line-height:18px; text-align:center; vertical-align:middle; }
+.rp-table td, .rp-table th { vertical-align:top; }
+.rp-table .rp-purpose { min-width:11em; max-width:340px; overflow-wrap:break-word; font-family:Menlo,Consolas,monospace; font-size:12px; }
+.rp-row-bad td { background:#fbecec; }
+.rp-row-actions { white-space:nowrap; }
+.rp-table td:first-child, .rp-table a, .rp-table .rp-num { white-space:nowrap; }
+.rp-card > form.rp-inline:last-child, .rp-card > .button-hero { margin-top:16px; }
+.rp-inline { display:inline-block; margin:0 4px 4px 0; }
+.rp-check { display:block; margin:2px 0; }
+.rp-form .form-table th { width:220px; }
+.rp-reasons { margin:6px 0 0 16px; list-style:disc; font-size:12px; color:#3c434a; }
+.rp-scroll { overflow-x:auto; margin:8px 0 16px; }
+
+.rp-pill { display:inline-block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em;
+	padding:2px 8px; border-radius:999px; background:#f0f0f1; color:#3c434a; }
+.rp-pill--ok   { background:#e6f4ef; color:var(--rp-ok); }
+.rp-pill--warn { background:#fbf2df; color:var(--rp-warn); }
+.rp-pill--bad  { background:#fbecec; color:var(--rp-bad); }
+.rp-pill--info { background:#eaf2fa; color:var(--rp-info); }
+
+.rp-banner p { margin:4px 0; }
+.rp-filters { margin:0 0 12px; }
+.rp-filters select, .rp-filters input { vertical-align:middle; }
+.rp-pages a, .rp-pages strong { display:inline-block; padding:2px 6px; }
+.rp-email { white-space:pre-wrap; max-width:520px; font-size:12px; background:#f6f7f7; padding:8px; }
+.rp-states .rp-inline { width:11em; } .rp-versions li { margin-bottom:8px; }
