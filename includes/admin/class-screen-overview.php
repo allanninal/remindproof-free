@@ -55,7 +55,7 @@ final class Remindproof_Screen_Overview {
 			'production'    => Remindproof_Scheduler::is_production(),
 			'coverage'      => Remindproof_Coverage::summary(),
 			'queued'        => $queued,
-			'events'        => Remindproof_Event_Repo::counts_since( $since, array( 'sent', 'failed', 'skipped', 'skipped_too_late', 'skipped_window_closed', 'cancelled', 'offers_shown', 'paused_by_offer' ) ),
+			'events'        => Remindproof_Event_Repo::counts_since( $since, array( 'sent', 'sent_by_hand', 'failed', 'failed_by_hand', 'skipped', 'skipped_too_late', 'skipped_window_closed', 'cancelled', 'offers_shown', 'paused_by_offer' ) ),
 			'wcs_version'   => Remindproof_Takeover::wcs_version(),
 			'wcs_tested'    => Remindproof_Takeover::version_tested( Remindproof_Takeover::wcs_version() ),
 			'takeover'      => Remindproof_Takeover::enabled(),
@@ -110,9 +110,9 @@ final class Remindproof_Screen_Overview {
 
 		echo '<div class="rp-card"><h2>' . esc_html__( 'Reminders, last 30 days', 'remindproof' ) . '</h2><div class="rp-stats">';
 		Remindproof_Admin::stat( __( 'Queued', 'remindproof' ), (string) $d['queued'] );
-		Remindproof_Admin::stat( __( 'Sent', 'remindproof' ), (string) $e['sent'], 'ok' );
+		Remindproof_Admin::stat( __( 'Sent', 'remindproof' ), (string) ( $e['sent'] + $e['sent_by_hand'] ), 'ok' );
 		Remindproof_Admin::stat( __( 'Not sent', 'remindproof' ), (string) ( $e['skipped'] + $e['skipped_too_late'] + $e['skipped_window_closed'] ), ( $e['skipped_too_late'] + $e['skipped_window_closed'] ) ? 'warn' : '' );
-		Remindproof_Admin::stat( __( 'Failed', 'remindproof' ), (string) $e['failed'], $e['failed'] ? 'bad' : '' );
+		Remindproof_Admin::stat( __( 'Failed', 'remindproof' ), (string) ( $e['failed'] + $e['failed_by_hand'] ), $e['failed'] + $e['failed_by_hand'] ? 'bad' : '' );
 		echo '</div><p class="rp-muted">' . esc_html__( 'Sent means handed to your site\'s mail function. It is not proof the email was delivered.', 'remindproof' ) . '</p>';
 		echo '<p><a href="' . esc_url( Remindproof_Admin::url( 'reminders' ) ) . '">' . esc_html__( 'What will be sent, and the log', 'remindproof' ) . '</a></p></div>';
 

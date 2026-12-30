@@ -15,7 +15,7 @@ final class Remindproof_Screen_Reminders {
 	public const LOG_ROWS = 100;
 
 	/** The reminder steps the log shows. */
-	public const LOG_KINDS = array( 'scheduled', 'unscheduled', 'sent', 'failed', 'skipped', 'skipped_too_late', 'skipped_window_closed', 'wcs_unscheduled', 'wcs_suppressed', 'left_to_wcs' );
+	public const LOG_KINDS = array( 'scheduled', 'unscheduled', 'sent', 'failed', 'skipped', 'skipped_too_late', 'skipped_window_closed', 'wcs_unscheduled', 'wcs_suppressed', 'left_to_wcs', 'sent_by_hand', 'failed_by_hand', 'skipped_by_hand' );
 
 	public static function boot(): void {}
 
@@ -127,7 +127,13 @@ final class Remindproof_Screen_Reminders {
 	public static function outcome( array $e ): string {
 		$d    = json_decode( (string) $e['detail'], true );
 		$text = Remindproof_Reminder_Outcomes::KINDS[ $e['kind'] ] ?? (string) $e['kind'];
-		if ( 'skipped' === $e['kind'] && isset( $d['reason'] ) ) {
+		if ( 'sent' === $e['kind'] && 'hand' === ( $d['by'] ?? '' ) ) {
+			$text = 'Sent by hand. ' . $text;
+		}
+		if ( 'unscheduled' === $e['kind'] && 'by_hand' === ( $d['why'] ?? '' ) ) {
+			$text = 'Removed from the schedule: it was sent by hand.';
+		}
+		if ( in_array( $e['kind'], array( 'skipped', 'skipped_by_hand' ), true ) && isset( $d['reason'] ) ) {
 			$text .= ' ' . ( Remindproof_Reminder_Outcomes::REASONS[ $d['reason'] ] ?? (string) $d['reason'] );
 			if ( ! empty( $d['fields'] ) ) {
 				$text .= ' (' . implode( ', ', (array) $d['fields'] ) . ')';

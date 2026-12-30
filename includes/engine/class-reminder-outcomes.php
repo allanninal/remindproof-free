@@ -25,6 +25,9 @@ final class Remindproof_Reminder_Outcomes {
 		'wcs_unscheduled'       => 'WooCommerce Subscriptions\' own reminder was removed: Remindproof sends this one.',
 		'wcs_suppressed'        => 'WooCommerce Subscriptions\' own reminder was stopped: Remindproof sends this one.',
 		'left_to_wcs'           => 'Sent by WooCommerce Subscriptions: no Remindproof rule covers it.',
+		'sent_by_hand'          => 'Sent by hand outside the reminder window, so it does not count as the reminder owed. Handed to the mail function, which is not proof of delivery.',
+		'failed_by_hand'        => 'Sent by hand, and the mail function refused it.',
+		'skipped_by_hand'       => 'Asked for by hand, not sent.',
 	);
 
 	/** Why a reminder was skipped. Those in RETRYABLE are tried again the next day while the window is open. */
@@ -38,6 +41,7 @@ final class Remindproof_Reminder_Outcomes {
 		'email_disabled'    => 'This email is turned off under WooCommerce, Settings, Emails.',
 		'no_email'          => 'The customer has no email address.',
 		'email_missing'     => 'The email type was not registered with WooCommerce.',
+		'no_charge'         => 'The subscription charges nothing.',
 	);
 
 	/** Skips the merchant can fix: tried again the next day while the window is open. */

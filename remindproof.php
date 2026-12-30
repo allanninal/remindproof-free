@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Remindproof Renewal Notices and Cancellation for WooCommerce Subscriptions
  * Description:       Records each customer's agreement to auto-renewal, sends the renewal reminders state law asks for, and gives customers a cancel path that works online. Records and sends; it does not decide what your lawyer would.
- * Version:           0.10.1
+ * Version:           0.10.2
  * Plugin URI:        https://www.allanninal.dev/remindproof/
  * Author:            Allan Ninal
  * Author URI:        https://allanninal.dev
@@ -48,7 +48,7 @@ if ( defined( 'REMINDPROOF_VERSION' ) ) {
     }
     return;
 }
-define( 'REMINDPROOF_VERSION', '0.10.1' );
+define( 'REMINDPROOF_VERSION', '0.10.2' );
 define( 'REMINDPROOF_FILE', __FILE__ );
 define( 'REMINDPROOF_PATH', plugin_dir_path( __FILE__ ) );
 /**

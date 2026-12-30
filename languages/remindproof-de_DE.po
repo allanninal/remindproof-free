@@ -159,7 +159,7 @@ msgstr "Die eigenen Erinnerungen von WooCommerce Subscriptions funktionieren wie
 
 #: includes/admin/class-metabox.php:112
 #: includes/admin/class-screen-overview.php:112
-#: includes/admin/class-screen-reminders.php:151
+#: includes/admin/class-screen-reminders.php:157
 msgid "Queued"
 msgstr "In der Warteschlange"
 
@@ -690,15 +690,15 @@ msgstr "Für"
 msgid "What happened"
 msgstr "Was geschah"
 
-#: includes/admin/class-screen-reminders.php:146
+#: includes/admin/class-screen-reminders.php:152
 msgid "Window closed before it could be planned"
 msgstr "Frist schon abgelaufen, bevor sie geplant werden konnte"
 
-#: includes/admin/class-screen-reminders.php:149
+#: includes/admin/class-screen-reminders.php:155
 msgid "Not sent: retries ran out"
 msgstr "Nicht gesendet: keine Versuche mehr"
 
-#: includes/admin/class-screen-reminders.php:151
+#: includes/admin/class-screen-reminders.php:157
 msgid "Not queued"
 msgstr "Nicht in der Warteschlange"
 
@@ -1364,7 +1364,7 @@ msgstr "Die obigen Bedingungen haben sich geändert. Bitte lesen Sie sie und hak
 
 #. translators: %s: a billing period such as "month" or "2 months".
 #: includes/wc/class-disclosure.php:47
-#: includes/wc/class-reminders.php:226
+#: includes/wc/class-reminders.php:369
 #, php-format
 msgid "every %s"
 msgstr "je %s"
@@ -1445,3 +1445,87 @@ msgstr "Der Kündigen-Button auf der Abonnementseite des Kunden, der Bereich „
 #: includes/class-github-updater.php:174
 msgid "Release notes on GitHub"
 msgstr "Versionshinweise auf GitHub"
+
+#: includes/class-takeover.php:143
+msgid "Send renewal reminder (Remindproof)"
+msgstr "Verlängerungserinnerung senden (Remindproof)"
+
+#: includes/class-takeover.php:144
+msgid "Send trial reminder (Remindproof)"
+msgstr "Erinnerung zum Testzeitraum senden (Remindproof)"
+
+#: includes/wc/class-reminders.php:250
+msgid "the mail function refused it."
+msgstr "Die Mail-Funktion hat sie abgelehnt."
+
+#: includes/wc/class-reminders.php:251
+msgid "this is not the live site, so no customer is emailed."
+msgstr "Dies ist nicht die Live-Website, daher wird kein Kunde angeschrieben."
+
+#: includes/wc/class-reminders.php:252
+msgid "the subscription is not active."
+msgstr "Das Abonnement ist nicht aktiv."
+
+#: includes/wc/class-reminders.php:253
+msgid "there is no date to remind about."
+msgstr "Es gibt kein Datum, an das erinnert werden könnte."
+
+#: includes/wc/class-reminders.php:254
+msgid "the subscription charges nothing."
+msgstr "Für das Abonnement wird nichts berechnet."
+
+#. translators: %s: field names.
+#: includes/wc/class-reminders.php:256
+#, php-format
+msgid "a field in the text had no value (%s)."
+msgstr "Ein Feld im Text hatte keinen Wert (%s)."
+
+#: includes/wc/class-reminders.php:257
+msgid "this email is turned off under WooCommerce, Settings, Emails."
+msgstr "Diese E-Mail ist unter WooCommerce, Einstellungen, E-Mails ausgeschaltet."
+
+#: includes/wc/class-reminders.php:258
+msgid "the customer has no email address."
+msgstr "Der Kunde hat keine E-Mail-Adresse."
+
+#: includes/wc/class-reminders.php:259
+msgid "the email type was not registered with WooCommerce."
+msgstr "Der E-Mail-Typ war nicht bei WooCommerce registriert."
+
+#. translators: %s: why it was not sent.
+#: includes/wc/class-reminders.php:264
+#, php-format
+msgid "Trial reminder not sent: %s"
+msgstr "Erinnerung zum Testzeitraum nicht gesendet: %s"
+
+#. translators: %s: why it was not sent.
+#: includes/wc/class-reminders.php:266
+#, php-format
+msgid "Renewal reminder not sent: %s"
+msgstr "Verlängerungserinnerung nicht gesendet: %s"
+
+#. translators: %s: the date the trial ends.
+#: includes/wc/class-reminders.php:272
+#, php-format
+msgid "Trial reminder for %s sent by hand. It was handed to the mail function, which is not proof of delivery."
+msgstr "Erinnerung zum Testzeitraum (%s) von Hand gesendet. Sie wurde an die Mail-Funktion übergeben; das ist kein Zustellnachweis."
+
+#. translators: %s: the renewal date.
+#: includes/wc/class-reminders.php:274
+#, php-format
+msgid "Renewal reminder for %s sent by hand. It was handed to the mail function, which is not proof of delivery."
+msgstr "Verlängerungserinnerung für den %s von Hand gesendet. Sie wurde an die Mail-Funktion übergeben; das ist kein Zustellnachweis."
+
+#: includes/wc/class-reminders.php:286
+msgid "It is inside the reminder window, so it counts as the reminder owed."
+msgstr "Sie liegt im Erinnerungsfenster und zählt daher als die fällige Erinnerung."
+
+#: includes/wc/class-reminders.php:287
+msgid "It is outside the reminder window, so it does not count as the reminder the rule asks for."
+msgstr "Sie liegt außerhalb des Erinnerungsfensters und zählt daher nicht als die Erinnerung, die die Regel verlangt."
+
+#. translators: %s: a date.
+#: includes/wc/class-reminders.php:290
+#, php-format
+msgid "A scheduled reminder for this date still goes on %s."
+msgstr "Eine geplante Erinnerung für dieses Datum geht weiterhin am %s raus."

@@ -18,6 +18,10 @@
  * handed back: Remindproof's queued reminders are removed and WooCommerce
  * Subscriptions is asked to reschedule its own. Nothing is half on.
  *
+ * The merchant's "send the reminder now" on the Edit subscription screen follows
+ * the same ownership: for an owned type it sends Remindproof's reminder
+ * (Remindproof_Reminders::send_by_hand()), otherwise it is Subscriptions' own.
+ *
  * @package Remindproof
  */
 
@@ -49,6 +53,17 @@ final class Remindproof_Takeover {
 	);
 
 	public const WCS_GROUP = 'wcs_customer_notifications';
+
+	/**
+	 * WooCommerce Subscriptions' order action for sending a reminder now => notification
+	 * type. The same on 9.3, 9.4 and 9.6; none for the second renewal reminder.
+	 */
+	public const MANUAL_ACTIONS = array(
+		'wcs_customer_notification_renewal'               => 'next_payment',
+		'wcs_customer_notification_free_trial_expiration' => 'trial_end',
+	);
+
+	private const WCS_FORWARD = array( 'WC_Subscriptions_Email_Notifications', 'forward_action' );
 
 	private const WCS_SEND = array( 'WC_Subscriptions_Email_Notifications', 'send_notification' );
 
@@ -102,6 +117,67 @@ final class Remindproof_Takeover {
 		foreach ( array_keys( self::WCS_HOOKS ) as $hook ) {
 			add_action( $hook, array( self::class, 'guard' ), 1, 1 );
 		}
+		// After Subscriptions adds its actions (10), which the filter above leaves it none of for owned types.
+		add_filter( 'woocommerce_order_actions', array( self::class, 'order_actions' ), 20, 2 );
+		foreach ( array_keys( self::MANUAL_ACTIONS ) as $action ) {
+			add_action( 'woocommerce_order_action_' . $action, array( self::class, 'manual_send' ), 1, 1 );
+		}
+	}
+
+	/**
+	 * Offer the reminders Remindproof owns on the subscription's Actions menu, under
+	 * Subscriptions' own action names. Its global reminders switch does not matter:
+	 * Remindproof's reminders do not depend on it.
+	 *
+	 * @param mixed $actions
+	 * @param mixed $order   Not passed by every caller.
+	 * @return mixed
+	 */
+	public static function order_actions( $actions, $order = null ) {
+		$order = $order instanceof WC_Order ? $order : ( $GLOBALS['theorder'] ?? null );
+		if ( ! is_array( $actions ) || ! $order instanceof WC_Subscription || ! self::enabled() || ! $order->has_status( array( 'active', 'on-hold', 'pending-cancel' ) ) ) {
+			return $actions;
+		}
+		$owned  = self::owned_types( $order );
+		$labels = array(
+			'next_payment' => __( 'Send renewal reminder (Remindproof)', 'remindproof' ),
+			'trial_end'    => __( 'Send trial reminder (Remindproof)', 'remindproof' ),
+		);
+		foreach ( self::MANUAL_ACTIONS as $action => $type ) {
+			// A date still to come; no renewal notice during a trial, or when nothing is charged.
+			if ( ! in_array( $type, $owned, true ) || (int) $order->get_time( $type ) <= time() ) {
+				continue;
+			}
+			if ( 'next_payment' === $type && ( (int) $order->get_time( 'trial_end' ) > time() || (float) $order->get_total() <= 0 ) ) {
+				continue;
+			}
+			$actions[ $action ] = $labels[ $type ];
+		}
+
+		return $actions;
+	}
+
+	/**
+	 * Priority 1 on Subscriptions' order action: for an owned type, send Remindproof's
+	 * reminder and take their handler off this one run, as guard() does their sender.
+	 *
+	 * @param mixed $subscription
+	 */
+	public static function manual_send( $subscription ): void {
+		$hook = current_action();
+		$type = self::MANUAL_ACTIONS[ substr( $hook, strlen( 'woocommerce_order_action_' ) ) ] ?? '';
+		if ( '' === $type || ! $subscription instanceof WC_Subscription || ! self::enabled() || ! in_array( $type, self::owned_types( $subscription ), true ) ) {
+			return;
+		}
+		remove_action( $hook, self::WCS_FORWARD );
+		add_action( $hook, array( self::class, 'restore_manual' ), 11, 0 );
+		Remindproof_Reminders::send_by_hand( $subscription, (string) array_search( $type, self::TYPES, true ) );
+	}
+
+	public static function restore_manual(): void {
+		$hook = current_action();
+		add_action( $hook, self::WCS_FORWARD );
+		remove_action( $hook, array( self::class, 'restore_manual' ), 11 );
 	}
 
 	/**

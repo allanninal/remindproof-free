@@ -151,6 +151,149 @@ final class Remindproof_Reminders {
 	}
 
 	/**
+	 * The merchant's "send the reminder now": the same checks, text and email as a queued
+	 * send, sent even if it went before, because they asked. The subscription is noted
+	 * either way.
+	 *
+	 * Sent inside a rule's window it is the reminder owed: logged as sent, so the queued
+	 * one is removed and the customer is not sent it twice. Outside every window it does
+	 * not stand in for it: it is logged apart and the scheduled one still goes. A send by
+	 * hand that fails or cannot go is logged apart too, so it uses up none of the
+	 * scheduled reminder's tries (plan 4.2).
+	 *
+	 * @return string sent, failed, or the reason it was not sent.
+	 */
+	public static function send_by_hand( WC_Subscription $subscription, string $kind ): string {
+		$id    = $subscription->get_id();
+		$at    = (int) $subscription->get_time( Remindproof_Takeover::TYPES[ $kind ] ?? '' );
+		$event = $at > 0 ? wp_date( 'Y-m-d', $at ) : '';
+		$today = Remindproof_Facts::day( time() )->format( 'Y-m-d' );
+
+		// The rules this reminder is about, and those of them whose window holds today.
+		$rules = array();
+		$owed  = array();
+		foreach ( Remindproof_Scheduler::current_plan( $subscription ) as $p ) {
+			if ( $kind !== $p['kind'] || $event !== $p['event'] ) {
+				continue;
+			}
+			$rules = array_merge( $rules, $p['rules'] );
+			if ( 'planned' === $p['status'] && $today >= $p['earliest'] && $today <= $p['latest'] ) {
+				$owed = array_merge( $owed, $p['rules'] );
+			}
+		}
+
+		$detail  = array( 'by' => 'hand' );
+		$outcome = '';
+		if ( ! Remindproof_Scheduler::is_production() ) {
+			$outcome = 'not_production';
+		} elseif ( ! $subscription->has_status( 'active' ) ) {
+			$outcome          = 'not_active';
+			$detail['status'] = $subscription->get_status();
+		} elseif ( $at <= time() ) {
+			$outcome = 'no_longer_due';
+		} elseif ( (float) $subscription->get_total() <= 0 ) {
+			$outcome = 'no_charge';
+		} else {
+			// The customer's email: in the site's language, as the queue sends it, not the merchant's.
+			wc_switch_to_site_locale();
+			try {
+				$active  = Remindproof_Texts::active( $kind );
+				$message = self::compose( $subscription, $kind, $event, $rules, $active['template'] );
+				$emails  = WC()->mailer()->get_emails();
+				$email   = $emails[ self::EMAILS[ $kind ] ] ?? null;
+				if ( array() !== $message['unfilled'] ) {
+					$outcome          = 'missing_fields';
+					$detail['fields'] = $message['unfilled'];
+				} elseif ( ! $email instanceof Remindproof_Email_Reminder ) {
+					$outcome = 'email_missing';
+				} else {
+					$detail['email']        = $email->id;
+					$detail['text_version'] = $active['version'];
+					if ( array() !== $message['offline_missing'] ) {
+						$detail['offline_instruction_missing'] = $message['offline_missing'];
+					}
+					$outcome = $email->send_for( $subscription, $message['text'], $message['values'] );
+				}
+			} catch ( Throwable $e ) {
+				$outcome         = 'failed';
+				$detail['error'] = get_class( $e );
+			} finally {
+				wc_restore_locale();
+			}
+		}
+
+		if ( 'sent' === $outcome && array() !== $owed ) {
+			Remindproof_Event_Repo::log_reminder( $id, 'sent', $kind, $event, array_values( array_unique( $owed ) ), $detail );
+			Remindproof_Takeover::mark_sent_for_wcs( $subscription );
+			Remindproof_Scheduler::plan( $subscription, 'by_hand' );
+		} elseif ( 'sent' === $outcome ) {
+			Remindproof_Event_Repo::log_reminder( $id, 'sent_by_hand', $kind, $event, $rules, $detail );
+		} elseif ( 'failed' === $outcome ) {
+			Remindproof_Event_Repo::log_reminder( $id, 'failed_by_hand', $kind, $event, $rules, $detail );
+		} else {
+			Remindproof_Event_Repo::log_reminder( $id, 'skipped_by_hand', $kind, $event, $rules, array_merge( array( 'reason' => $outcome ), $detail ) );
+		}
+		$subscription->add_order_note( self::note( $subscription, $kind, $at, $outcome, array() !== $owed, (array) ( $detail['fields'] ?? array() ) ), 0, true );
+
+		return $outcome;
+	}
+
+	/**
+	 * What send_by_hand() writes on the subscription, in the merchant's language.
+	 *
+	 * @param list<string> $fields The fields with no value.
+	 */
+	private static function note( WC_Subscription $subscription, string $kind, int $at, string $outcome, bool $owed, array $fields ): string {
+		$trial = 'trial_reminder' === $kind;
+		if ( 'sent' !== $outcome ) {
+			$why = array(
+				'failed'         => __( 'the mail function refused it.', 'remindproof' ),
+				'not_production' => __( 'this is not the live site, so no customer is emailed.', 'remindproof' ),
+				'not_active'     => __( 'the subscription is not active.', 'remindproof' ),
+				'no_longer_due'  => __( 'there is no date to remind about.', 'remindproof' ),
+				'no_charge'      => __( 'the subscription charges nothing.', 'remindproof' ),
+				/* translators: %s: field names. */
+				'missing_fields' => sprintf( __( 'a field in the text had no value (%s).', 'remindproof' ), implode( ', ', $fields ) ),
+				'email_disabled' => __( 'this email is turned off under WooCommerce, Settings, Emails.', 'remindproof' ),
+				'no_email'       => __( 'the customer has no email address.', 'remindproof' ),
+				'email_missing'  => __( 'the email type was not registered with WooCommerce.', 'remindproof' ),
+			)[ $outcome ] ?? $outcome;
+
+			return $trial
+				/* translators: %s: why it was not sent. */
+				? sprintf( __( 'Trial reminder not sent: %s', 'remindproof' ), $why )
+				/* translators: %s: why it was not sent. */
+				: sprintf( __( 'Renewal reminder not sent: %s', 'remindproof' ), $why );
+		}
+
+		$date = wp_date( wc_date_format(), $at );
+		$note = $trial
+			/* translators: %s: the date the trial ends. */
+			? sprintf( __( 'Trial reminder for %s sent by hand. It was handed to the mail function, which is not proof of delivery.', 'remindproof' ), $date )
+			/* translators: %s: the renewal date. */
+			: sprintf( __( 'Renewal reminder for %s sent by hand. It was handed to the mail function, which is not proof of delivery.', 'remindproof' ), $date );
+
+		// What is still queued for the same date, after any replan.
+		$later = array();
+		foreach ( Remindproof_Scheduler::queued( $subscription->get_id() ) as $q ) {
+			if ( $kind === $q['kind'] && wp_date( 'Y-m-d', $at ) === $q['event'] ) {
+				$later[] = (string) $q['planned_for'];
+			}
+		}
+		sort( $later );
+
+		$note .= ' ' . ( $owed
+			? __( 'It is inside the reminder window, so it counts as the reminder owed.', 'remindproof' )
+			: __( 'It is outside the reminder window, so it does not count as the reminder the rule asks for.', 'remindproof' ) );
+		if ( $later ) {
+			/* translators: %s: a date. */
+			$note .= ' ' . sprintf( __( 'A scheduled reminder for this date still goes on %s.', 'remindproof' ), wp_date( wc_date_format(), ( new DateTimeImmutable( $later[0], wp_timezone() ) )->getTimestamp() ) );
+		}
+
+		return $note;
+	}
+
+	/**
 	 * The email's text for this subscription, as send() and the dry run build it: the
 	 * fields, the rendered text with the merchant's phone or mail instruction when a rule
 	 * needs one, the fields with no value, and the rules needing an instruction that is

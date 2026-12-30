@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.10.1
+Stable tag: 0.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,7 @@ Rules on when you install it: California, New York, Massachusetts, Colorado, Vir
 * WooCommerce Subscriptions' expiration notice and, from 9.6, its UK cooling-off notice are never held back.
 * When two states' rules allow no common day, each gets its own email.
 * A failed send is tried once more the next day if the window is still open. Every send, skip and retry is logged in words.
+* You can also send a renewal or trial reminder by hand from the subscription's Actions menu. The subscription notes whether it was sent.
 * The Reminders screen shows, as a dry run, every reminder due in the next 30 to 400 days and what each email will say. It sends nothing.
 
 = Cancelling online =
@@ -144,6 +145,11 @@ They show "no consent on file", and their reminders follow the rules from now on
 On the German page, yes. In the US the cancel page is in My Account, where WooCommerce Subscriptions already asks the customer to log in.
 
 == Changelog ==
+
+= 0.10.2 =
+
+* Fixed: where Remindproof sends a reminder in place of WooCommerce Subscriptions, the "send notification" action on the subscription's edit screen was gone from the menu, and run anyway it sent nothing. The menu now offers "Send renewal reminder (Remindproof)" or "Send trial reminder (Remindproof)", with the same text and email as the scheduled one.
+* Each use is noted on the subscription: sent, or why not. Sent inside a state's reminder window, it is the reminder owed and the scheduled one is removed. Sent outside it, the scheduled one still goes.
 
 = 0.10.1 =
 
